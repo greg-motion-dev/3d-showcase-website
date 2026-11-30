@@ -65,15 +65,19 @@ body {
 }
 
 @layer components {
+  .nova-logo {
+    @apply inline-flex items-center gap-2 text-white text-lg font-semibold tracking-tight;
+  }
+
+  header nav > a:first-child .nova-logo {
+    @apply hover:-translate-y-0.5 transition-all duration-300 ease-in-out;
+  }
+
   header {
     @apply w-screen fixed top-0 left-0 z-50 flex-center bg-black min-h-[7vh];
 
     nav {
       @apply container mx-auto flex-between px-5 2xl:px-0;
-
-      .nova-logo {
-        @apply flex items-center gap-2 text-white text-lg font-semibold tracking-tight hover:-translate-y-0.5 transition-all duration-300 ease-in-out;
-      }
 
       ul {
         @apply flex-center gap-8;
