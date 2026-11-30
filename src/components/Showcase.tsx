@@ -31,9 +31,9 @@ const Showcase = () => {
     <section id="showcase">
       <div className="media">
         <LazyVideo
-          src="/videos/game.720p.mp4"
-          poster="/images/posters/game.webp"
-          width={1152}
+          src="/videos/showcase.720p.mp4"
+          poster="/images/posters/showcase.webp"
+          width={1280}
           height={720}
         />
         <div className="mask">

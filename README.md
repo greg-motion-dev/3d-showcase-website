@@ -39,6 +39,7 @@ Then open [http://localhost:3000](http://localhost:3000).
 ## Credits
 
 - **3D laptop model:** “macbook pro M3 16 inch 2024” by [jackbaeten](https://sketchfab.com/jackbaeten) on [Sketchfab](https://sketchfab.com/3d-models/macbook-pro-m3-16-inch-2024-8e34fc2b303144f78490007d91ff57c4), licensed under [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/). **Modified:** the manufacturer logo geometry and the screen wallpaper texture were removed. The file was renamed `laptop.glb`, and it is shown with original fictional branding.
+- **Showcase video:** from [Pexels](https://www.pexels.com/) ([Pexels license](https://www.pexels.com/license/)).
 - **Technique:** this project follows a GSAP + React Three Fiber 3D product-page tutorial. The branding, copy and icons were rewritten as original work.
 
 ---

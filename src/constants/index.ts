@@ -69,13 +69,13 @@ export const noChangeParts: readonly string[] = [
 ] as const;
 
 export const performanceImages: readonly PerformanceImage[] = [
-  { id: "p1", src: "/images/performance/p1.webp", width: 454, height: 305 },
-  { id: "p2", src: "/images/performance/p2.webp", width: 712, height: 464 },
-  { id: "p3", src: "/images/performance/p3.webp", width: 904, height: 586 },
-  { id: "p4", src: "/images/performance/p4.webp", width: 1008, height: 652 },
-  { id: "p5", src: "/images/performance/p5.webp", width: 1120, height: 687 },
-  { id: "p6", src: "/images/performance/p6.webp", width: 356, height: 244 },
-  { id: "p7", src: "/images/performance/p7.webp", width: 1064, height: 684 },
+  { id: "p1", src: "/images/performance/perf1.webp", width: 1120, height: 747 },
+  { id: "p2", src: "/images/performance/perf2.webp", width: 1120, height: 747 },
+  { id: "p3", src: "/images/performance/perf3.webp", width: 1120, height: 747 },
+  { id: "p4", src: "/images/performance/perf4.webp", width: 1120, height: 747 },
+  { id: "p5", src: "/images/performance/perf5.webp", width: 1120, height: 747 },
+  { id: "p6", src: "/images/performance/perf6.webp", width: 1120, height: 747 },
+  { id: "p7", src: "/images/performance/perf7.webp", width: 1120, height: 747 },
 ] as const;
 
 export const performanceImgPositions: readonly PerformanceImgPosition[] = [
