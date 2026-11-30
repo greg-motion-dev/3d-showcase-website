@@ -23,8 +23,8 @@ An original, scroll-driven 3D product page for **Nova Book**, a fictional laptop
 ## Getting started
 
 ```bash
-git clone https://github.com/greg-motion-dev/<repo-name>.git
-cd <repo-name>
+git clone https://github.com/greg-motion-dev/3d-showcase-website.git
+cd 3d-showcase-website
 npm install
 npm run dev
 ```
