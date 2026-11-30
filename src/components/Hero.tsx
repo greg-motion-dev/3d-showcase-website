@@ -1,23 +1,20 @@
-"use client";
-
-import { useRef, useEffect } from "react";
+import LazyVideo from "./LazyVideo";
 
 const Hero = () => {
-  const videoRef = useRef<HTMLVideoElement>(null);
-
-  useEffect(() => {
-    if (videoRef.current) {
-      videoRef.current.playbackRate = 2;
-    }
-  }, []);
-
   return (
     <section id="hero">
       <div>
         <h1>Nova Book 14</h1>
         <p className="tagline">Light on its feet. Heavy on ideas.</p>
       </div>
-      <video ref={videoRef} src="/videos/hero.mp4" autoPlay muted playsInline />
+      <LazyVideo
+        src="/videos/hero.720p.mp4"
+        poster="/images/posters/hero.webp"
+        width={1440}
+        height={420}
+        loop={false}
+        playbackRate={2}
+      />
       <a href="#product-viewer" className="cta">
         Explore
       </a>

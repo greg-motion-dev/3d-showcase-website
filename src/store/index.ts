@@ -16,10 +16,10 @@ const useProductStore = create<ProductState>((set) => ({
   scale: 0.08,
   setScale: (scale) => set({ scale }),
 
-  texture: "/videos/feature-1.mp4",
+  texture: "/videos/feature-1.720p.mp4",
   setTexture: (texture) => set({ texture }),
   reset: () =>
-    set({ color: "#2e2c2c", scale: 0.08, texture: "/videos/feature-1.mp4" }),
+    set({ color: "#2e2c2c", scale: 0.08, texture: "/videos/feature-1.720p.mp4" }),
 }));
 
 export default useProductStore;

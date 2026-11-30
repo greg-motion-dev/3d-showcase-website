@@ -3,6 +3,7 @@
 import { useGSAP } from "@gsap/react";
 import { useMediaQuery } from "react-responsive";
 import gsap from "gsap";
+import LazyVideo from "./LazyVideo";
 
 const Showcase = () => {
   const isTablet = useMediaQuery({ query: "(max-width: 1024px)" });
@@ -29,9 +30,14 @@ const Showcase = () => {
   return (
     <section id="showcase">
       <div className="media">
-        <video src="/videos/game.mp4" loop muted autoPlay playsInline />
+        <LazyVideo
+          src="/videos/game.720p.mp4"
+          poster="/images/posters/game.webp"
+          width={1152}
+          height={720}
+        />
         <div className="mask">
-          <img src="/mask-nova.svg" alt="" />
+          <img src="/images/mask-nova.svg" alt="" loading="lazy" decoding="async" />
         </div>
       </div>
 
