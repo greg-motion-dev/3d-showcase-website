@@ -7,6 +7,7 @@ import { gsap } from "gsap";
 import { useGSAP } from "@gsap/react";
 import { ScrollTrigger } from "gsap/ScrollTrigger";
 import { useMediaQuery } from "react-responsive";
+import Image from "next/image";
 
 gsap.registerPlugin(ScrollTrigger);
 
@@ -70,29 +71,34 @@ const Performance: React.FC = () => {
 
   return (
     <section id="performance" ref={sectionRef}>
-      <h2>Next-level graphics performance. Game on.</h2>
+      <h2>Graphics that keep up with your imagination.</h2>
       <div className="wrapper">
-        {performanceImages.map((item, index) => (
-          <img
+        {performanceImages.map((item) => (
+          // Pre-optimized static WebP: skip the image optimizer so bots
+          // can't burn image-transformation quota.
+          <Image
             key={item.id}
             src={item.src}
+            width={item.width}
+            height={item.height}
             className={item.id}
-            alt={`Performance Image ${item.id}`}
+            alt="Creative app screenshot"
+            sizes="(min-width: 1536px) 35rem, (min-width: 1024px) 27rem, 10rem"
+            loading="lazy"
+            unoptimized
           />
         ))}
       </div>
       <div className="content">
         <p>
-          Run graphics-intensive workflows with a responsiveness that keeps up
-          with your imagination. The M4 family of chips features a GPU with a
-          second-generation hardware accelerated ray tracing engine that renders
-          images faster, so{" "}
+          Edit footage, sculpt 3D models and color-grade photos without waiting
+          on the progress bar. The N1 graphics core traces light in hardware
+          and shares memory with the CPU, so{" "}
           <span className="text-white">
-            gaming feels more immersive and realistic than ever.
+            big scenes load fast and stay smooth while you work.
           </span>{" "}
-          And Dynamic Caching optimizes fast on-chip memory to dramatically
-          increase average GPU utilization - driving a huge performance boost
-          for the most demanding pro apps and games.
+          It is just as at home in a late-night gaming session as it is in a
+          deadline-day render.
         </p>
       </div>
     </section>

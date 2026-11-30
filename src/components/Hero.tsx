@@ -1,25 +1,24 @@
-"use client";
-
-import { useRef, useEffect } from "react";
+import LazyVideo from "./LazyVideo";
 
 const Hero = () => {
-  const videoRef = useRef<HTMLVideoElement>(null);
-
-  useEffect(() => {
-    if (videoRef.current) {
-      videoRef.current.playbackRate = 2;
-    }
-  }, []);
-
   return (
     <section id="hero">
       <div>
-        <h1>MacBook Pro</h1>
-        <img src="/title.png" alt="MacBook Title" />
+        <h1>Nova Book 14</h1>
+        <p className="tagline">Light on its feet. Heavy on ideas.</p>
       </div>
-      <video ref={videoRef} src="/videos/hero.mp4" autoPlay muted playsInline />
-      <button>Buy</button>
-      <p>From $1599 or $133/mo for 12 months.</p>
+      <LazyVideo
+        src="/videos/hero.720p.mp4"
+        poster="/images/posters/hero.webp"
+        width={1440}
+        height={420}
+        loop={false}
+        playbackRate={2}
+      />
+      <a href="#product-viewer" className="cta">
+        Explore
+      </a>
+      <p>A fictional laptop, imagined for a 3D web demo.</p>
     </section>
   );
 };

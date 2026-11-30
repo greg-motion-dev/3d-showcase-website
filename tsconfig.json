@@ -28,8 +28,7 @@
     "**/*.tsx",
     ".next/types/**/*.ts",
     ".next/dev/types/**/*.ts",
-    "**/*.mts",
-    "src/components/models/Macbook-14.jsx"
+    "**/*.mts"
   ],
   "exclude": ["node_modules"]
 }
