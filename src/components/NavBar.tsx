@@ -1,30 +1,27 @@
-"use client";
-
-import { navLinks } from "@/constants";
-
-interface NavLink {
-  label: string;
-}
+import { navLinks, PORTFOLIO_URL, GITHUB_URL } from "@/constants";
+import NovaLogo from "./NovaLogo";
 
 const NavBar = () => {
   return (
     <header>
-      <nav>
-        <img src="/logo.svg" alt="Apple logo" />
+      <nav aria-label="Page sections">
+        <a href="#hero" aria-label="Nova — back to top">
+          <NovaLogo />
+        </a>
         <ul>
-          {(navLinks as NavLink[]).map(({ label }) => (
+          {navLinks.map(({ label, href }) => (
             <li key={label}>
-              <a href={`#${label.toLowerCase()}`}>{label}</a>
+              <a href={href}>{label}</a>
             </li>
           ))}
         </ul>
-        <div className="flex-center gap-3">
-          <button>
-            <img src="/search.svg" alt="Search" />
-          </button>
-          <button>
-            <img src="/cart.svg" alt="Cart" />
-          </button>
+        <div className="external">
+          <a href={PORTFOLIO_URL} target="_blank" rel="noopener noreferrer">
+            Portfolio
+          </a>
+          <a href={GITHUB_URL} target="_blank" rel="noopener noreferrer">
+            GitHub
+          </a>
         </div>
       </nav>
     </header>

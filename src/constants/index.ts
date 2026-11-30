@@ -1,6 +1,9 @@
+export const PORTFOLIO_URL = "https://greg-t-portfolio.vercel.app";
+export const GITHUB_URL = "https://github.com/greg-motion-dev";
+
 export interface NavLink {
   readonly label: string;
-  readonly href?: string;
+  readonly href: string;
 }
 
 export interface PerformanceImage {
@@ -15,9 +18,11 @@ export interface PerformanceImgPosition {
   readonly bottom: number;
 }
 
+export type FeatureIcon = "mail" | "image" | "summary" | "share" | "pen";
+
 export interface Feature {
   readonly id: number;
-  readonly icon: string;
+  readonly icon: FeatureIcon;
   readonly highlight: string;
   readonly text: string;
   readonly styles: string;
@@ -35,12 +40,11 @@ export interface FooterLink {
 }
 
 export const navLinks: readonly NavLink[] = [
-  { label: "Store" },
-  { label: "Mac" },
-  { label: "iPhone" },
-  { label: "Watch" },
-  { label: "Vision" },
-  { label: "AirPods" },
+  { label: "Design", href: "#product-viewer" },
+  { label: "Chip", href: "#showcase" },
+  { label: "Performance", href: "#performance" },
+  { label: "Features", href: "#features" },
+  { label: "Highlights", href: "#highlights" },
 ] as const;
 
 export const noChangeParts: readonly string[] = [
@@ -113,37 +117,37 @@ export const performanceImgPositions: readonly PerformanceImgPosition[] = [
 export const features: readonly Feature[] = [
   {
     id: 1,
-    icon: "/feature-icon1.svg",
-    highlight: "Email AI.",
-    text: "Summarize and draft replies to emails instantly, so you stay on top of your inbox.",
+    icon: "mail",
+    highlight: "Inbox Assist.",
+    text: "Sorts the noise, drafts the replies, and flags what actually needs you.",
     styles: "left-5 md:left-20 top-[20%] opacity-0 translate-y-5",
   },
   {
     id: 2,
-    icon: "/feature-icon2.svg",
-    highlight: "Image AI.",
-    text: "Generate or edit images with ease. Just type what you imagine, and let AI bring it to life.",
+    icon: "image",
+    highlight: "Image Studio.",
+    text: "Describe a scene or tweak a photo in plain words, and watch it take shape.",
     styles: "right-5 md:right-20 top-[30%] opacity-0 translate-y-5",
   },
   {
     id: 3,
-    icon: "/feature-icon3.svg",
-    highlight: "Summarize AI.",
-    text: "Turn long articles, reports, or notes into clear, bite-sized summaries in seconds.",
+    icon: "summary",
+    highlight: "Quick Summary.",
+    text: "Condense long reads, reports, and meeting notes into the few lines that matter.",
     styles: "left-5 md:left-20 top-[50%] opacity-0 translate-y-5",
   },
   {
     id: 4,
-    icon: "/feature-icon4.svg",
-    highlight: "AirDrop.",
-    text: "Wirelessly share photos, large files, and more between your iPhone, your Mac, & other devices.",
+    icon: "share",
+    highlight: "Nova Share.",
+    text: "Send photos and big files to a Nova Phone or any nearby device, no cables needed.",
     styles: "right-5 md:right-20 top-[70%] opacity-0 translate-y-5",
   },
   {
     id: 5,
-    icon: "/feature-icon5.svg",
-    highlight: "Writing Tool.",
-    text: "Write smarter and faster, whether it’s blogs, essays, or captions, AI helps polish your words.",
+    icon: "pen",
+    highlight: "Write Assist.",
+    text: "Tighten a draft, change its tone, or fix the grammar without leaving your app.",
     styles: "left-5 md:left-20 top-[90%] opacity-0 translate-y-5",
   },
 ] as const;
@@ -157,9 +161,6 @@ export const featureSequence: readonly FeatureSequence[] = [
 ] as const;
 
 export const footerLinks: readonly FooterLink[] = [
-  { label: "Privacy Policy", link: "#" },
-  { label: "Terms of Use", link: "#" },
-  { label: "Sales Policy", link: "#" },
-  { label: "Legal", link: "#" },
-  { label: "Site Map", link: "#" },
+  { label: "Portfolio", link: PORTFOLIO_URL },
+  { label: "GitHub", link: GITHUB_URL },
 ] as const;
