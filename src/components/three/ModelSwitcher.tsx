@@ -74,12 +74,12 @@ const ModelSwitcher: React.FC<ModelSwitcherProps> = ({ scale, isMobile }) => {
     <>
       <PresentationControls {...controlsConfig}>
         <group ref={largeLaptopRef}>
-          <NovaBook scale={isMobile ? 0.05 : 0.08} screenSrc="/screen.webp" />
+          <NovaBook scale={isMobile ? 0.05 : 0.08} />
         </group>
       </PresentationControls>
       <PresentationControls {...controlsConfig}>
         <group ref={smallLaptopRef}>
-          <NovaBook scale={isMobile ? 0.03 : 0.06} screenSrc="/screen.webp" />
+          <NovaBook scale={isMobile ? 0.03 : 0.06} />
         </group>
       </PresentationControls>
     </>

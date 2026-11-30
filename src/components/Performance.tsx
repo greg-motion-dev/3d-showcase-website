@@ -7,6 +7,7 @@ import { gsap } from "gsap";
 import { useGSAP } from "@gsap/react";
 import { ScrollTrigger } from "gsap/ScrollTrigger";
 import { useMediaQuery } from "react-responsive";
+import Image from "next/image";
 
 gsap.registerPlugin(ScrollTrigger);
 
@@ -72,12 +73,19 @@ const Performance: React.FC = () => {
     <section id="performance" ref={sectionRef}>
       <h2>Graphics that keep up with your imagination.</h2>
       <div className="wrapper">
-        {performanceImages.map((item, index) => (
-          <img
+        {performanceImages.map((item) => (
+          // Pre-optimized static WebP: skip the image optimizer so bots
+          // can't burn image-transformation quota.
+          <Image
             key={item.id}
             src={item.src}
+            width={item.width}
+            height={item.height}
             className={item.id}
-            alt={`Performance Image ${item.id}`}
+            alt="Creative app screenshot"
+            sizes="(min-width: 1536px) 35rem, (min-width: 1024px) 27rem, 10rem"
+            loading="lazy"
+            unoptimized
           />
         ))}
       </div>

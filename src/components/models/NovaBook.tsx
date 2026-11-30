@@ -69,10 +69,10 @@ type NovaBookProps = ThreeElements["group"] & {
 
 export default function NovaBook({
   screen = "image",
-  screenSrc = "/screen.webp",
+  screenSrc = "/images/screen.webp",
   ...props
 }: NovaBookProps) {
-  const { nodes, materials } = useGLTF(LAPTOP_MODEL_PATH) as unknown as {
+  const { nodes, materials } = useGLTF(LAPTOP_MODEL_PATH, true) as unknown as {
     nodes: Record<string, THREE.Mesh>;
     materials: Record<string, THREE.MeshStandardMaterial>;
   };
@@ -133,4 +133,3 @@ export default function NovaBook({
   );
 }
 
-useGLTF.preload(LAPTOP_MODEL_PATH);

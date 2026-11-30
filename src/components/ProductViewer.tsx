@@ -1,29 +1,27 @@
 "use client";
 
-import React, { useEffect, useState } from "react";
+import React from "react";
 import useProductStore from "@/store";
 import clsx from "clsx";
 import { Canvas } from "@react-three/fiber";
 import StudioLights from "./three/StudioLights";
 import ModelSwitcher from "./three/ModelSwitcher";
 import { useMediaQuery } from "react-responsive";
+import { useNearViewport } from "@/lib/useNearViewport";
 
 const ProductViewer: React.FC = () => {
   const { color, scale, setColor, setScale } = useProductStore();
-  const [mounted, setMounted] = useState<boolean>(false);
+  // Mount the 3D canvas (and download the model) only near the viewport.
+  const [sectionRef, near] = useNearViewport<HTMLElement>();
 
   const isMobile = useMediaQuery({ query: "(max-width: 1024px)" });
 
-  useEffect(() => {
-    setMounted(true);
-  }, []);
-
   return (
-    <section id="product-viewer">
+    <section id="product-viewer" ref={sectionRef}>
       <h2>Every angle, in your hands.</h2>
       <div className="controls">
         <p className="info">
-          Nova Book | 14" and 16" | Silver or Graphite
+          Nova Book | 14&quot; and 16&quot; | Silver or Graphite
         </p>
         <div className="flex-center gap-5 mt-5">
           <div className="color-control">
@@ -52,7 +50,7 @@ const ProductViewer: React.FC = () => {
                   : "bg-transparent text-white",
               )}
             >
-              <p>14"</p>
+              <p>14&quot;</p>
             </div>
             <div
               onClick={() => setScale(0.08)}
@@ -62,13 +60,13 @@ const ProductViewer: React.FC = () => {
                   : "bg-transparent text-white",
               )}
             >
-              <p>16"</p>
+              <p>16&quot;</p>
             </div>
           </div>
         </div>
       </div>
 
-      {mounted && (
+      {near ? (
         <Canvas
           id="canvas"
           camera={{ position: [0, 2, 5], fov: 50, near: 0.1, far: 100 }}
@@ -79,6 +77,8 @@ const ProductViewer: React.FC = () => {
             isMobile={isMobile}
           />
         </Canvas>
+      ) : (
+        <div id="canvas" aria-hidden="true" />
       )}
     </section>
   );

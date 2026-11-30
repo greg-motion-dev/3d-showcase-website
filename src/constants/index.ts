@@ -9,6 +9,8 @@ export interface NavLink {
 export interface PerformanceImage {
   readonly id: string;
   readonly src: string;
+  readonly width: number;
+  readonly height: number;
 }
 
 export interface PerformanceImgPosition {
@@ -67,13 +69,13 @@ export const noChangeParts: readonly string[] = [
 ] as const;
 
 export const performanceImages: readonly PerformanceImage[] = [
-  { id: "p1", src: "/performance1.png" },
-  { id: "p2", src: "/performance2.png" },
-  { id: "p3", src: "/performance3.png" },
-  { id: "p4", src: "/performance4.png" },
-  { id: "p5", src: "/performance5.jpg" },
-  { id: "p6", src: "/performance6.png" },
-  { id: "p7", src: "/performance7.png" },
+  { id: "p1", src: "/images/performance/p1.webp", width: 454, height: 305 },
+  { id: "p2", src: "/images/performance/p2.webp", width: 712, height: 464 },
+  { id: "p3", src: "/images/performance/p3.webp", width: 904, height: 586 },
+  { id: "p4", src: "/images/performance/p4.webp", width: 1008, height: 652 },
+  { id: "p5", src: "/images/performance/p5.webp", width: 1120, height: 687 },
+  { id: "p6", src: "/images/performance/p6.webp", width: 356, height: 244 },
+  { id: "p7", src: "/images/performance/p7.webp", width: 1064, height: 684 },
 ] as const;
 
 export const performanceImgPositions: readonly PerformanceImgPosition[] = [
@@ -153,11 +155,11 @@ export const features: readonly Feature[] = [
 ] as const;
 
 export const featureSequence: readonly FeatureSequence[] = [
-  { videoPath: "/videos/feature-1.mp4", boxClass: ".box1", delay: 1 },
-  { videoPath: "/videos/feature-2.mp4", boxClass: ".box2", delay: 0 },
-  { videoPath: "/videos/feature-3.mp4", boxClass: ".box3", delay: 0 },
-  { videoPath: "/videos/feature-4.mp4", boxClass: ".box4", delay: 0 },
-  { videoPath: "/videos/feature-5.mp4", boxClass: ".box5", delay: 0 },
+  { videoPath: "/videos/feature-1.720p.mp4", boxClass: ".box1", delay: 1 },
+  { videoPath: "/videos/feature-2.720p.mp4", boxClass: ".box2", delay: 0 },
+  { videoPath: "/videos/feature-3.720p.mp4", boxClass: ".box3", delay: 0 },
+  { videoPath: "/videos/feature-4.720p.mp4", boxClass: ".box4", delay: 0 },
+  { videoPath: "/videos/feature-5.720p.mp4", boxClass: ".box5", delay: 0 },
 ] as const;
 
 export const footerLinks: readonly FooterLink[] = [
