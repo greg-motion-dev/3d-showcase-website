@@ -1,6 +1,6 @@
 import { create } from "zustand";
 
-interface MacbookState {
+interface ProductState {
   color: string;
   setColor: (color: string) => void;
   scale: number;
@@ -10,7 +10,7 @@ interface MacbookState {
   reset: () => void;
 }
 
-const useMacbookStore = create<MacbookState>((set) => ({
+const useProductStore = create<ProductState>((set) => ({
   color: "#2e2c2e",
   setColor: (color) => set({ color }),
   scale: 0.08,
@@ -22,4 +22,4 @@ const useMacbookStore = create<MacbookState>((set) => ({
     set({ color: "#2e2c2c", scale: 0.08, texture: "/videos/feature-1.mp4" }),
 }));
 
-export default useMacbookStore;
+export default useProductStore;

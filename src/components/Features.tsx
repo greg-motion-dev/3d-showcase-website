@@ -4,11 +4,12 @@ import React, { Suspense, useEffect, useRef, useState } from "react";
 import { Canvas } from "@react-three/fiber";
 import { Html } from "@react-three/drei";
 import StudioLights from "./three/StudioLights";
-import MacbookModel from "./models/Macbook";
+import NovaBook from "./models/NovaBook";
 import { features, featureSequence } from "../constants/index";
 import clsx from "clsx";
+import { FeatureIcon } from "./icons";
 import { useMediaQuery } from "react-responsive";
-import useMacbookStore from "@/store";
+import useProductStore from "@/store";
 import { gsap } from "gsap";
 import { useGSAP } from "@gsap/react";
 import { ScrollTrigger } from "gsap/ScrollTrigger";
@@ -19,7 +20,7 @@ gsap.registerPlugin(ScrollTrigger);
 const ModelScroll: React.FC = () => {
   const groupRef = useRef<THREE.Group>(null);
   const isMobile = useMediaQuery({ query: "(max-width: 1024px)" });
-  const { setTexture } = useMacbookStore();
+  const { texture, setTexture } = useProductStore();
 
   useEffect(() => {
     featureSequence.forEach((feature) => {
@@ -89,7 +90,12 @@ const ModelScroll: React.FC = () => {
           </mesh>
         }
       >
-        <MacbookModel scale={isMobile ? 0.05 : 0.08} position={[0, -1, 0]} />
+        <NovaBook
+          screen="video"
+          screenSrc={texture}
+          scale={isMobile ? 0.05 : 0.08}
+          position={[0, -1, 0]}
+        />
       </Suspense>
     </group>
   );
@@ -104,7 +110,7 @@ const Features: React.FC = () => {
 
   return (
     <section id="features" className="relative">
-      <h2>See it all in a new light</h2>
+      <h2>Smart tools, right on the device.</h2>
 
       {mounted && (
         <Canvas id="f-canvas" camera={{ position: [0, 2, 5], fov: 50 }}>
@@ -120,7 +126,7 @@ const Features: React.FC = () => {
             key={feature.id}
             className={clsx("box", `box${index + 1}`, feature.styles)}
           >
-            <img src={feature.icon} alt={feature.highlight} />
+            <FeatureIcon name={feature.icon} className="text-white" />
             <p>
               <span className="text-white">{feature.highlight} </span>
               {feature.text}

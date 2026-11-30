@@ -3,8 +3,7 @@ import { PresentationControls } from "@react-three/drei";
 import * as THREE from "three";
 import gsap from "gsap";
 import { useGSAP } from "@gsap/react";
-import MacbookModel14 from "../models/Macbook-14";
-import MacbookModel16 from "../models/Macbook-16";
+import NovaBook from "../models/NovaBook";
 
 const ANIMATION_DURATION = 1;
 const OFFSET_DISTANCE = 5;
@@ -41,25 +40,25 @@ const ModelSwitcher: React.FC<ModelSwitcherProps> = ({ scale, isMobile }) => {
   const SCALE_LARGE_DESKTOP = 0.08;
   const SCALE_LARGE_MOBILE = 0.05;
 
-  const smallMacbookRef = useRef<THREE.Group>(null);
-  const largeMacBookRef = useRef<THREE.Group>(null);
+  const smallLaptopRef = useRef<THREE.Group>(null);
+  const largeLaptopRef = useRef<THREE.Group>(null);
 
-  const showLargeMacbook =
+  const showLargeLaptop =
     scale === SCALE_LARGE_DESKTOP || scale === SCALE_LARGE_MOBILE;
 
   useGSAP(() => {
-    if (showLargeMacbook) {
-      moveGroup(smallMacbookRef.current, -OFFSET_DISTANCE);
-      moveGroup(largeMacBookRef.current, 0);
+    if (showLargeLaptop) {
+      moveGroup(smallLaptopRef.current, -OFFSET_DISTANCE);
+      moveGroup(largeLaptopRef.current, 0);
 
-      fadeMeshes(smallMacbookRef.current, 0);
-      fadeMeshes(largeMacBookRef.current, 1);
+      fadeMeshes(smallLaptopRef.current, 0);
+      fadeMeshes(largeLaptopRef.current, 1);
     } else {
-      moveGroup(smallMacbookRef.current, 0);
-      moveGroup(largeMacBookRef.current, OFFSET_DISTANCE);
+      moveGroup(smallLaptopRef.current, 0);
+      moveGroup(largeLaptopRef.current, OFFSET_DISTANCE);
 
-      fadeMeshes(smallMacbookRef.current, 1);
-      fadeMeshes(largeMacBookRef.current, 0);
+      fadeMeshes(smallLaptopRef.current, 1);
+      fadeMeshes(largeLaptopRef.current, 0);
     }
   }, [scale]);
 
@@ -74,13 +73,13 @@ const ModelSwitcher: React.FC<ModelSwitcherProps> = ({ scale, isMobile }) => {
   return (
     <>
       <PresentationControls {...controlsConfig}>
-        <group ref={largeMacBookRef}>
-          <MacbookModel16 scale={isMobile ? 0.05 : 0.08} />
+        <group ref={largeLaptopRef}>
+          <NovaBook scale={isMobile ? 0.05 : 0.08} screenSrc="/screen.webp" />
         </group>
       </PresentationControls>
       <PresentationControls {...controlsConfig}>
-        <group ref={smallMacbookRef}>
-          <MacbookModel14 scale={isMobile ? 0.03 : 0.06} />
+        <group ref={smallLaptopRef}>
+          <NovaBook scale={isMobile ? 0.03 : 0.06} screenSrc="/screen.webp" />
         </group>
       </PresentationControls>
     </>

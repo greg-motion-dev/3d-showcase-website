@@ -1,7 +1,7 @@
 "use client";
 
 import React, { useEffect, useState } from "react";
-import useMacbookStore from "@/store";
+import useProductStore from "@/store";
 import clsx from "clsx";
 import { Canvas } from "@react-three/fiber";
 import StudioLights from "./three/StudioLights";
@@ -9,7 +9,7 @@ import ModelSwitcher from "./three/ModelSwitcher";
 import { useMediaQuery } from "react-responsive";
 
 const ProductViewer: React.FC = () => {
-  const { color, scale, setColor, setScale } = useMacbookStore();
+  const { color, scale, setColor, setScale } = useProductStore();
   const [mounted, setMounted] = useState<boolean>(false);
 
   const isMobile = useMediaQuery({ query: "(max-width: 1024px)" });
@@ -20,10 +20,10 @@ const ProductViewer: React.FC = () => {
 
   return (
     <section id="product-viewer">
-      <h2>Take a closer look.</h2>
+      <h2>Every angle, in your hands.</h2>
       <div className="controls">
         <p className="info">
-          MacBook Pro | Available in 14" & 16" in Space Gray & Dark Colors
+          Nova Book | 14" and 16" | Silver or Graphite
         </p>
         <div className="flex-center gap-5 mt-5">
           <div className="color-control">
